@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+:root{--dark:#113d35;--green:#077455;--ink:#15362e;--muted:#5b726a;--line:#d8e1db;--paper:#f5f7f2}
+body{margin:0;background:var(--paper);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:var(--dark);color:white}
+main,nav{max-width:1170px;margin:auto;padding:0 30px}
+nav,.brand,.tools,.intro,.switch,.row,.price,#samples{display:flex;align-items:center;gap:12px}
+nav,.intro,.row{justify-content:space-between}
+nav{height:72px}.brand{font-size:20px;font-weight:700}.brand span{font:12px monospace;color:#bccec6;letter-spacing:2px}
+.tools{font-size:13px;gap:22px}.tools a{color:white;text-decoration:none}
+#mode:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#c6f478;margin-right:7px}
+.intro{margin:32px 0 23px;align-items:end}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,34px);line-height:1.4;margin-top:4px;letter-spacing:-1px}h2,label{font-size:17px;font-weight:650}
+small,.caption,#hint,#refs,footer{font-size:13px;color:var(--muted)}
+.intro small{font:12px monospace;color:var(--green);letter-spacing:1.4px}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;padding:0;cursor:pointer}
+button:disabled{opacity:.65;cursor:wait}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #359979;outline-offset:3px}
+.switch{background:#e5ebe4;padding:4px;border-radius:10px;gap:0}
+.switch button{padding:6px 19px;font-size:14px;border-radius:7px;color:var(--muted)}
+.switch [aria-pressed=true]{background:white;box-shadow:0 1px 3px #15362e22;color:var(--ink);font-weight:600}
+.layout{display:grid;grid-template-columns:31% minmax(0,1fr);gap:24px}
+section,form{background:white;border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.price{margin:12px 0 0;gap:16px}.price b{font-size:44px;line-height:1.35;letter-spacing:-2px}
+#change,#badge{color:#116045;background:#e7f5eb;border-radius:6px;font-size:12px;padding:3px 8px;white-space:nowrap}
+#latest,p{font-size:14px;color:var(--muted)}
+#chart{display:flex;gap:5px;align-items:end;margin:25px 0 12px}
+#chart button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;min-width:0}
+#chart i{width:85%;background:#b1d2bf;border-radius:4px 4px 0 0}
+#chart button:last-child i,#chart button:hover i{background:var(--green)}
+#chart span{color:var(--muted);font-size:11px;white-space:nowrap}
+.meta{margin-top:16px;background:#e8efe5;border:0}.meta p{margin-top:8px}
+form{border:1.5px solid #6a9f85;box-shadow:0 5px 15px #173d3010;padding:18px 22px}
+textarea{display:block;border:0;resize:vertical;width:100%;margin:12px 0 8px;font-size:17px;line-height:1.5;min-height:55px}
+textarea:focus-visible{outline:none}form:focus-within{box-shadow:0 0 0 3px #2a946329}
+#send{background:var(--green);color:white;font-weight:600;padding:9px 22px;border-radius:9px}
+#samples{margin:14px 0 20px;flex-wrap:wrap;gap:8px}
+#samples button{border:1px solid #cad8ce;background:white;border-radius:20px;font-size:13px;padding:6px 12px}
+#samples button:hover,#send:hover{color:#fff;background:var(--dark)}
+#result{overflow-wrap:anywhere}#answer{white-space:pre-wrap;margin-top:14px;line-height:1.9;font-size:16px}
+#warnings{color:#825117;font-size:13px}#warnings:not(:empty){background:#fdf6e8;padding:10px;margin-top:15px}
+#actions{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+#download,a{color:var(--green);font-size:13px;font-weight:600}
+article{border-left:3px solid #98c6a7;background:#f6f8f5;padding:12px 16px;margin-top:10px}
+article p{margin-top:5px}article a{text-decoration:none}article a:hover{text-decoration:underline}
+footer{padding:28px 0 32px}
+[hidden]{display:none!important}
+@media(max-width:850px){main,nav{padding:0 16px}.layout{grid-template-columns:1fr;gap:14px}aside{order:2}.brand span{display:none}.intro{flex-wrap:wrap;margin:24px 0 14px}nav{height:62px}.tools{gap:12px}section,form{padding:16px}.switch button{padding:5px 12px}#samples{margin-bottom:14px}#hint,.tools{font-size:12px}.row{align-items:flex-start;flex-wrap:wrap}form .row{align-items:center}#send{padding:9px 16px}h2{font-size:16px}.meta{margin-top:12px}}

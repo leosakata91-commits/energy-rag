@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>能源观察 · 澳大利亚电力与天然气</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/main.js"></script>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" width="32"><rect width="32" height="32" rx="9" fill="#c6f478"/><path d="M17 4 6 18h8l-1 10 13-16h-9z" fill="#123e35"/></svg>能源观察 <span>ENERGY INDEX</span></div>
+<div class="tools"><span id="mode">连接中</span><a href="/docs" target="_blank" rel="noopener">API 文档 ↗</a></div>
+</nav></header>
+<main>
+<div class="intro"><div><small>AUSTRALIA　 /　 市场研究</small>
+<h1>澳大利亚能源知识库</h1></div>
+<div class="switch"><button id="public" aria-pressed="true">季度报告</button><button id="news" aria-pressed="false">本地新闻</button></div></div>
+<div class="layout">
+<aside>
+<section id="market">
+<div class="row"><h2>NEM 批发电价</h2><small>澳元 / MWh</small></div>
+<div class="price"><b id="price">—</b><span id="change"></span></div>
+<p id="latest"></p>
+<div id="chart" aria-label="季度平均现货电价，选择柱形查看该季资料"></div>
+<p class="caption">点击柱形查看对应季度的电价与影响因素。</p>
+</section>
+<section class="meta"><h2 id="about">资料范围</h2><p id="counts"></p><p id="note"></p></section>
+</aside>
+<div>
+<form id="ask">
+<label for="q" id="label">向季报提问</label>
+<textarea id="q" maxlength="400" required rows="2" placeholder="例：2026 年第二季度批发电价为何下降？"></textarea>
+<div class="row"><span id="hint">Enter 发送 · Shift + Enter 换行</span><button type="submit" id="send">查询　↗</button></div>
+</form>
+<div id="samples"></div>
+<section id="result" aria-live="polite">
+<div class="row"><h2 id="question">检索结果</h2><small id="badge"></small></div>
+<div id="answer">选择示例问题，或输入你想查的指标。</div>
+<div id="warnings"></div>
+<div class="row" id="actions" hidden><span id="refs"></span><button id="download">导出 Markdown ↓</button></div>
+<div id="evidence"></div>
+</section>
+</div>
+</div>
+<footer>数据来源　Australian Energy Market Operator　/　Quarterly Energy Dynamics　·　季度历史样本</footer>
+</main>
+</body></html>
