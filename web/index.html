@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0B0F10">
+<meta name="theme-color" content="#F7F5EE">
 <title>能源观察 · 澳大利亚能源行业智能知识库</title>
 <link rel="icon" href="data:,">
 <link id="skin" rel="stylesheet">
@@ -17,22 +17,30 @@
 <header>
   <nav class="wrap row" aria-label="主导航">
     <a class="brand row" href="#home">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-        <path d="M2 11 16 3l14 8-14 8zM2 16l14 8 14-8M2 21l14 8 14-8M9 15l14-8"/>
+      <svg width="40" height="36" viewBox="0 0 40 36" fill="none" aria-hidden="true">
+        <path d="M6 19a14 14 0 0 1 28 0" fill="#FBBF24"/>
+        <path d="M1 19h38M4 24h32M8 29h24" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M13 15a7 7 0 0 1 14 0" fill="#F7F5EE"/>
       </svg>
-      能源观察 <span>/ ENERGY INDEX</span>
+      能源观察 <span>ENERGY INDEX</span>
     </a>
+    <div class="chapters" aria-label="章节">
+      <a href="#home" aria-current="location">电网全景</a>
+      <a href="#story">季度电价</a>
+      <a href="#layers">资料分区</a>
+    </div>
     <span id="status" role="status" data-state="wait">连接中</span>
-    <a href="/docs" target="_blank" rel="noopener noreferrer">API 文档 ↗</a>
-    <a class="jump" href="#desk">直达查询台 ↓</a>
+    <a id="docs" href="/docs" target="_blank" rel="noopener noreferrer">API 文档 ↗</a>
+    <a class="jump" href="#desk">直达查询台　↓</a>
   </nav>
 </header>
 <main>
   <section id="home" class="wrap" aria-labelledby="title">
     <div class="intro">
-      <div class="eyebrow">AUSTRALIA · NEM / <span id="range">2024Q4 – 2026Q3</span></div>
+      <div class="eyebrow">AUSTRALIA　/　NEM　 <span id="range">2024Q4 – 2026Q3</span></div>
       <h1 id="title">能源观察</h1>
-      <p>公私域隔离 · 离线优先 · 数值可溯源的能源行业知识库</p>
+      <p>澳大利亚能源行业智能知识库</p>
+      <div class="subline">查阅季度电价与能源结构，追溯每个数字的报告原文。</div>
       <dl>
         <div><dt>收录季报</dt><dd><b id="total">—</b> 份</dd></div>
         <div><dt id="latest">最新季度均价</dt><dd><b id="price">—</b> 澳元/MWh</dd></div>
@@ -40,8 +48,9 @@
       </dl>
     </div>
     <div class="foot row">
-      <a href="#story">↓　向下滚动展开全景</a>
-      <span>FIG. 01　/　NEM　·　电网示意</span>
+      <a href="#story"><i aria-hidden="true">↓</i> 向下滚动，查看季度电价</a>
+      <span class="fig">FIG. 01　/　澳大利亚国家电力市场 · 电网示意</span>
+      <button id="pause" aria-pressed="false" aria-label="暂停场景动画"><span aria-hidden="true"></span>暂停动画</button>
     </div>
   </section>
 
@@ -52,7 +61,15 @@
         <h2 id="storyTitle">季度批发电价</h2>
         <small>NEM 季度均价 · 澳元/MWh</small>
       </div>
-      <div id="plot" role="img" aria-label="季度电价图，等待数据"></div>
+      <div class="graph">
+        <div id="plot" role="group" aria-label="季度电价图，等待数据"></div>
+        <div id="ruler">
+          <span class="ruler-title">季度对照尺</span>
+          <output id="measure" aria-live="polite">点击两根柱，比较季度均价</output>
+          <button id="resetPair" hidden>重选</button>
+          <button id="compare" hidden>核对原文 ↘</button>
+        </div>
+      </div>
       <div class="notes">
         <article data-period="2025Q2" class="active">
           <strong>2025Q2 · 140 澳元/MWh</strong>
@@ -83,13 +100,13 @@
     <div>
       <div class="eyebrow">03　/　INDEX ARCHITECTURE</div>
       <h2 id="layersTitle">公私域隔离</h2>
-      <p>公开季报与本地新闻分别检索。<br>选择一个切面，进入对应查询台。</p>
+      <p>公开季报与本地新闻分别检索。<br>选择资料来源，直接进入查询台。</p>
     </div>
     <div class="stack">
       <a href="#desk" class="plane" data-enter="public">
         <span class="row"><b>公开季报</b><code>scope = "public"</code></span>
         <span><span id="reports">—</span> 份 AEMO 季报 / <span id="facts">—</span> 条结构化证据</span>
-        <span>元数据前置过滤 → BM25 / TF-IDF 混合检索 → 可选向量与对话模型 → PDF 页码锚点</span>
+        <span>按季度和主题筛选，结合 BM25 与 TF-IDF 检索，可选接入向量和对话模型。点击引用直达 PDF 原页。</span>
         <strong>查询季度报告 ↘</strong>
       </a>
       <div class="barrier row">
@@ -99,8 +116,8 @@
         双独立内存索引 · 严格禁止串库
       </div>
       <a href="#desk" class="plane" data-enter="news">
-        <span class="row"><b>本地新闻</b><code>scope = "news"</code></span>
-        <span>CSV / XLSX 安全导入 → SHA-256 去重 → 事务回滚保护</span>
+        <span class="row"><b>本地新闻 <small>仅限本机</small></b><code>scope = "news"</code></span>
+        <span>CSV / XLSX 导入 · SHA-256 去重 · 事务回滚保护</span>
         <span>默认纯本地检索，数据不外传。仅显式开启且地址为 127.0.0.1 或 [::1] 时才调用本机模型。</span>
         <strong>查询本地新闻 ↘</strong>
       </a>
@@ -164,7 +181,10 @@
             <button disabled>2025Q4 可再生能源占比是多少？</button>
           </div>
           <section id="result" aria-live="polite" aria-busy="false">
-            <div id="badge" hidden></div>
+            <div class="row">
+              <div id="badge" hidden></div>
+              <a id="again" href="#q" hidden>继续提问 ↑</a>
+            </div>
             <h3 id="question">检索结果</h3>
             <div id="warnings" hidden></div>
             <div id="answer">选择季度或输入问题，核对原文与数据。</div>
@@ -175,8 +195,10 @@
           </section>
         </div>
         <aside aria-labelledby="refs">
-          <h3 id="refs">引用依据</h3>
-          <div id="evidence"><p>查询后在这里查看原文与出处。</p></div>
+          <div class="reference-panel">
+            <h3 id="refs">引用依据</h3>
+            <div id="evidence"><p>查询后在这里查看原文与出处。</p></div>
+          </div>
         </aside>
       </div>
     </div>
