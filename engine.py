@@ -42,7 +42,7 @@ def resolve_periods(q, available, previous=''):
             return []
         requested = [p for p in available if a <= p <= b]
     if not requested and not (years or quarters):
-        if previous and re.search(r'那|呢|上季|同期|环比|同比|为什么|原因|再看', q):
+        if previous and re.search(r'那|呢|上季|同期|环比|同比|为什么|为何|原因|再看', q):
             requested = re.findall(r'20\d\dQ[1-4]', canonical(previous))[-1:]
         if not requested:
             requested = available[:] if re.search(COMPARE, q, re.I) else available[-1:]
@@ -69,11 +69,13 @@ class Library:
         self.provider = Provider()
 
     def info(self):
+        prices = {r['period']: r['value'] for r in self.index['public'].rows
+                  if r['tag'] == 'power'}
         return dict(periods=self.periods, public=len(self.index['public'].rows),
                     news=len(self.index['news'].rows), llm=bool(self.provider.chat),
                     embeddings=bool(self.provider.embed),
                     local_news_model=self.provider.local_news and bool(self.provider.chat),
-                    prices=[r['value'] for r in self.index['public'].rows if r['tag'] == 'power'])
+                    prices=[prices.get(p) for p in self.periods])
 
     def ask(self, question, previous='', scope='public', top_k=3):
         q = canonical(question.strip())
@@ -88,7 +90,7 @@ class Library:
         if public:
             if re.search(OUTSIDE, q, re.I):
                 return empty
-            if not tags and previous and re.search(r'季度|Q[1-4]|呢|同比|环比|原因|为什么|同期', q):
+            if not tags and previous and re.search(r'季度|Q[1-4]|呢|同比|环比|原因|为什么|为何|同期', q):
                 tags = topics(previous)
             periods = resolve_periods(q, self.periods, previous)
             if not periods or not tags:

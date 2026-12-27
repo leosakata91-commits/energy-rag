@@ -3,46 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>能源观察 · 澳大利亚电力与天然气</title>
-<link rel="stylesheet" href="/static/style.css">
-<script defer src="/static/main.js"></script>
+<meta name="theme-color" content="#0B0F10">
+<title>能源观察 · 澳大利亚能源行业智能知识库</title>
+<link rel="icon" href="data:,">
+<link id="skin" rel="stylesheet">
+<script>
+  const assets = location.protocol === 'file:' ? './' : '/static/';
+  document.getElementById('skin').href = assets + 'style.css';
+</script>
 </head>
 <body>
-<header><nav>
-<div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" width="32"><rect width="32" height="32" rx="9" fill="#c6f478"/><path d="M17 4 6 18h8l-1 10 13-16h-9z" fill="#123e35"/></svg>能源观察 <span>ENERGY INDEX</span></div>
-<div class="tools"><span id="mode">连接中</span><a href="/docs" target="_blank" rel="noopener">API 文档 ↗</a></div>
-</nav></header>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header>
+  <nav class="wrap row" aria-label="主导航">
+    <a class="brand row" href="#home">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M2 11 16 3l14 8-14 8zM2 16l14 8 14-8M2 21l14 8 14-8M9 15l14-8"/>
+      </svg>
+      能源观察 <span>/ ENERGY INDEX</span>
+    </a>
+    <span id="status" role="status" data-state="wait">连接中</span>
+    <a href="/docs" target="_blank" rel="noopener noreferrer">API 文档 ↗</a>
+    <a class="jump" href="#desk">直达查询台 ↓</a>
+  </nav>
+</header>
 <main>
-<div class="intro"><div><small>AUSTRALIA　 /　 市场研究</small>
-<h1>澳大利亚能源知识库</h1></div>
-<div class="switch"><button id="public" aria-pressed="true">季度报告</button><button id="news" aria-pressed="false">本地新闻</button></div></div>
-<div class="layout">
-<aside>
-<section id="market">
-<div class="row"><h2>NEM 批发电价</h2><small>澳元 / MWh</small></div>
-<div class="price"><b id="price">—</b><span id="change"></span></div>
-<p id="latest"></p>
-<div id="chart" aria-label="季度平均现货电价，选择柱形查看该季资料"></div>
-<p class="caption">点击柱形查看对应季度的电价与影响因素。</p>
-</section>
-<section class="meta"><h2 id="about">资料范围</h2><p id="counts"></p><p id="note"></p></section>
-</aside>
-<div>
-<form id="ask">
-<label for="q" id="label">向季报提问</label>
-<textarea id="q" maxlength="400" required rows="2" placeholder="例：2026 年第二季度批发电价为何下降？"></textarea>
-<div class="row"><span id="hint">Enter 发送 · Shift + Enter 换行</span><button type="submit" id="send">查询　↗</button></div>
-</form>
-<div id="samples"></div>
-<section id="result" aria-live="polite">
-<div class="row"><h2 id="question">检索结果</h2><small id="badge"></small></div>
-<div id="answer">选择示例问题，或输入你想查的指标。</div>
-<div id="warnings"></div>
-<div class="row" id="actions" hidden><span id="refs"></span><button id="download">导出 Markdown ↓</button></div>
-<div id="evidence"></div>
-</section>
-</div>
-</div>
-<footer>数据来源　Australian Energy Market Operator　/　Quarterly Energy Dynamics　·　季度历史样本</footer>
+  <section id="home" class="wrap" aria-labelledby="title">
+    <div class="intro">
+      <div class="eyebrow">AUSTRALIA · NEM / <span id="range">2024Q4 – 2026Q3</span></div>
+      <h1 id="title">能源观察</h1>
+      <p>公私域隔离 · 离线优先 · 数值可溯源的能源行业知识库</p>
+      <dl>
+        <div><dt>收录季报</dt><dd><b id="total">—</b> 份</dd></div>
+        <div><dt id="latest">最新季度均价</dt><dd><b id="price">—</b> 澳元/MWh</dd></div>
+        <div><dt>当前模式</dt><dd id="runtime">—</dd></div>
+      </dl>
+    </div>
+    <div class="foot row">
+      <a href="#story">↓　向下滚动展开全景</a>
+      <span>FIG. 01　/　NEM　·　电网示意</span>
+    </div>
+  </section>
+
+  <section id="story" aria-labelledby="storyTitle">
+    <div class="stage wrap">
+      <div class="caption">
+        <div class="eyebrow">02　/　MARKET PROFILE</div>
+        <h2 id="storyTitle">季度批发电价</h2>
+        <small>NEM 季度均价 · 澳元/MWh</small>
+      </div>
+      <div id="plot" role="img" aria-label="季度电价图，等待数据"></div>
+      <div class="notes">
+        <article data-period="2025Q2" class="active">
+          <strong>2025Q2 · 140 澳元/MWh</strong>
+          <h3>寒潮推高电价峰值</h3>
+          <p>6 月低温推高采暖需求，弱风限制风电出力，6 月均价达 232 澳元/MWh。</p>
+        </article>
+        <article data-period="2025Q4">
+          <strong>2025Q4 · 50 澳元/MWh</strong>
+          <h3>绿电占比首次过半</h3>
+          <p>按含储能统计口径，可再生能源供应占比达 51.0%，晚高峰风电与电池放电压低高价时段。</p>
+        </article>
+        <article data-period="2026Q3">
+          <strong>2026Q3 · 63 澳元/MWh</strong>
+          <h3>储能深度参与定价</h3>
+          <p>电池充放电在 48% 的调度时段决定价格，晚高峰电池供电占比 8.0%，超过燃气发电的 5.1%。</p>
+        </article>
+        <div id="steps" class="row" role="group" aria-label="定位关键季度">
+          <button aria-pressed="true">2025Q2</button>
+          <button aria-pressed="false">2025Q4</button>
+          <button aria-pressed="false">2026Q3</button>
+        </div>
+      </div>
+      <small class="method">来源 AEMO · Quarterly Energy Dynamics<br>各季可再生能源统计口径可能不同。</small>
+    </div>
+  </section>
+
+  <section id="layers" class="wrap" aria-labelledby="layersTitle">
+    <div>
+      <div class="eyebrow">03　/　INDEX ARCHITECTURE</div>
+      <h2 id="layersTitle">公私域隔离</h2>
+      <p>公开季报与本地新闻分别检索。<br>选择一个切面，进入对应查询台。</p>
+    </div>
+    <div class="stack">
+      <a href="#desk" class="plane" data-enter="public">
+        <span class="row"><b>公开季报</b><code>scope = "public"</code></span>
+        <span><span id="reports">—</span> 份 AEMO 季报 / <span id="facts">—</span> 条结构化证据</span>
+        <span>元数据前置过滤 → BM25 / TF-IDF 混合检索 → 可选向量与对话模型 → PDF 页码锚点</span>
+        <strong>查询季度报告 ↘</strong>
+      </a>
+      <div class="barrier row">
+        <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" aria-hidden="true">
+          <rect x="2" y="8" width="12" height="9"/><path d="M4 8V5a4 4 0 0 1 8 0v3M8 11v3"/>
+        </svg>
+        双独立内存索引 · 严格禁止串库
+      </div>
+      <a href="#desk" class="plane" data-enter="news">
+        <span class="row"><b>本地新闻</b><code>scope = "news"</code></span>
+        <span>CSV / XLSX 安全导入 → SHA-256 去重 → 事务回滚保护</span>
+        <span>默认纯本地检索，数据不外传。仅显式开启且地址为 127.0.0.1 或 [::1] 时才调用本机模型。</span>
+        <strong>查询本地新闻 ↘</strong>
+      </a>
+    </div>
+  </section>
+
+  <section id="desk" class="wrap" data-scope="public" aria-labelledby="deskTitle">
+    <div class="eyebrow">04　/　EVIDENCE CONSOLE</div>
+    <div class="row desk-head">
+      <h2 id="deskTitle">核对查询台</h2>
+      <button id="download" disabled>导出 Markdown ↓</button>
+    </div>
+    <div class="console">
+      <div class="controls">
+        <div class="row">
+          <div class="switch" role="group" aria-label="资料范围">
+            <button id="public" aria-pressed="true">季度报告</button>
+            <button id="news" aria-pressed="false">本地新闻</button>
+          </div>
+          <span id="local" hidden>仅限本机</span>
+          <span id="mode" role="status">正在读取运行状态</span>
+        </div>
+        <p id="note"></p>
+        <div id="issue" role="alert" hidden></div>
+        <button id="retry" hidden>重新连接</button>
+        <div id="market">
+          <small>季度均价 · 澳元/MWh　/　选择季度直接查询</small>
+          <div id="chart" role="group" aria-label="按季度查询批发电价"></div>
+        </div>
+      </div>
+      <div class="columns">
+        <div class="left">
+          <form id="ask">
+            <div class="row">
+              <label id="label" for="q">向季报提问</label>
+              <label id="limit" hidden>返回篇数
+                <select id="topK">
+                  <option>1</option><option>2</option><option selected>3</option>
+                  <option>4</option><option>5</option>
+                </select>
+              </label>
+            </div>
+            <div id="context" hidden>
+              <div class="row"><span id="previous"></span><button type="button" id="forget" aria-label="清空上下文">×</button></div>
+              <div class="chips" id="follow">
+                <button type="button">那上季度呢？</button>
+                <button type="button">同比呢？</button>
+                <button type="button">为何变化？</button>
+              </div>
+            </div>
+            <textarea id="q" rows="3" maxlength="400" required disabled aria-describedby="note count" placeholder="输入季度与指标"></textarea>
+            <div class="row actions">
+              <small id="count">0/400</small><small>Enter 提交 · Shift+Enter 换行</small>
+              <button id="send" type="submit" disabled>查询 ↗</button>
+            </div>
+          </form>
+          <div id="samples" class="chips" role="group" aria-label="示例问题">
+            <button disabled>2026Q2 批发电价同比变化如何？</button>
+            <button disabled>2026Q3 电池在晚高峰的表现如何？</button>
+            <button disabled>2026年天然气价格趋势</button>
+            <button disabled>2025Q4 可再生能源占比是多少？</button>
+          </div>
+          <section id="result" aria-live="polite" aria-busy="false">
+            <div id="badge" hidden></div>
+            <h3 id="question">检索结果</h3>
+            <div id="warnings" hidden></div>
+            <div id="answer">选择季度或输入问题，核对原文与数据。</div>
+            <div id="guide" hidden>
+              <p id="tip"></p>
+              <button id="swap">切换到本地新闻</button>
+            </div>
+          </section>
+        </div>
+        <aside aria-labelledby="refs">
+          <h3 id="refs">引用依据</h3>
+          <div id="evidence"><p>查询后在这里查看原文与出处。</p></div>
+        </aside>
+      </div>
+    </div>
+    <footer class="row">ENERGY INDEX　/　AUSTRALIA <a href="#home">回到顶部 ↑</a></footer>
+  </section>
 </main>
-</body></html>
+<noscript>请启用 JavaScript 以查看电价地形并使用查询台。</noscript>
+<script>
+  const entry = document.createElement('script');
+  entry.src = assets + 'main.js';
+  document.body.append(entry);
+</script>
+</body>
+</html>

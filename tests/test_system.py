@@ -158,3 +158,32 @@ class System(unittest.TestCase):
             with patch.object(Provider, 'synthesize', return_value='电站在日间充电。 [1]') as model:
                 self.assertEqual(lib.ask('日间充电',scope='news')['mode'], 'generated')
                 model.assert_called_once()
+
+    def test_console(self):
+        with TestClient(app) as c:
+            self.assertNotIn('cdn.', c.get('/docs').text)
+            response = c.get('/api/info')
+            self.assertEqual(response.headers['X-Model-Local'], '0')
+            self.assertEqual(response.json()['prices'], [88, 83, 140, 87, 50, 73, 74, 63])
+            payload = dict(question='为何变化？', previous='2025Q2 批发电价',
+                           scope='public', top_k=3)
+            answer = c.post('/api/ask', json=payload)
+            self.assertEqual(answer.headers['Cache-Control'], 'no-store')
+            self.assertEqual([r['id'] for r in answer.json()['sources']], ['2025Q2-power'])
+            self.assertIn('低温', answer.json()['answer'])
+            self.assertEqual(c.post('/api/ask', json=dict(payload, top_k=0)).status_code, 422)
+            self.assertEqual(c.post('/api/ask', json=dict(payload, previous='a'*401)).status_code, 422)
+
+    def test_price_alignment(self):
+        rows = self.kb.index['public'].rows
+        rows[:] = [r for r in reversed(rows) if r['id'] != '2025Q2-power']
+        self.assertEqual(self.kb.info()['prices'], [88, 83, None, 87, 50, 73, 74, 63])
+
+    def test_public_loopback_without_news_opt_in(self):
+        with patch.dict(os.environ, ENERGY_BASE_URL='http://127.0.0.1:8001/v1',
+                        ENERGY_CHAT_MODEL='demo', ENERGY_LOCAL_NEWS_MODEL='0'):
+            with TestClient(app) as c:
+                response = c.get('/api/info')
+                self.assertEqual(response.headers['X-Model-Local'], '1')
+                self.assertTrue(response.json()['llm'])
+                self.assertFalse(response.json()['local_news_model'])
